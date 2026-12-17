@@ -1,9 +1,34 @@
 # TAMamba
-TAMamba
+
+This repo is the official implementation of *A Topology-Aware Mamba Network with Physical Boundary Guidance for Remote Sensing Image Semantic Segmentation*.
+
 # Reference Repository
 If you have any questions about our training and testing template, including model selection, dataset download and preprocessing, please check this open-source repository:
 https://github.com/sstary/SSRS
 Our experimental template is derived from this project.
+
+# Checkpoints
+The trained weights can be downloaded from our GitHub Release:
+https://github.com/RSTC-NUIST/TAMamba/releases/tag/weights
+
+Place the downloaded `.pth` file in your checkpoint folder and update `weight_path` in `test.py` before testing.
+
+Trained weights for the three datasets are available for download. 
+Place the downloaded weights into your local checkpoint directory.
+Then in `test.py`, within the `if __name__ == '__main__'` block, change `weight_path` to your local weight path:
+```python
+if __name__ == '__main__':
+    MODE = 'Test' 
+    if 'LOSS' not in locals():
+        LOSS = 'MUL'
+        print(f"Warning: Global variable 'LOSS' is undefined. Temporarily set to '{LOSS}'")
+    if MODE == 'Train':
+        train(net, optimizer, epochs, scheduler, save_epoch=1)
+    elif MODE == 'Test':
+        print(f"\n=== Entering Test mode (Dataset: {DATASET}) ===")
+        weight_path = 'path/to/your/weight.pth'  # Modify this line
+        print(f"Loading weights from: {weight_path}")
+
 
 # Environment & Training Configuration Modification Guide
 ## 1. Modify `train_DK_Mamba_Net_S3F_Dual42_16.py`
